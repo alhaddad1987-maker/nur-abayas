@@ -1,0 +1,28 @@
+name: Unzip site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site
+        run: |
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -o nur-order-github.zip -d /tmp/site
+          find /tmp/site -name '__MACOSX' -type d -prune -exec rm -rf {} +
+          find /tmp/site -name '.DS_Store' -delete
+          INDEX=$(find /tmp/site -maxdepth 4 -iname 'index.html' | awk '{print gsub(/\//,"/"), $0}' | sort -n | head -1 | cut -d' ' -f2-)
+          echo "index: $INDEX"
+          if [ -n "$INDEX" ]; then SRC=$(dirname "$INDEX"); else SRC=/tmp/site; fi
+          cp -a "$SRC"/. .
+          rm -f nur-order-github.zip
+          ls -la
+      - name: Commit extracted site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Extract nur abayas site"
+          git push
