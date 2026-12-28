@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NÚR Abayas — Order on WhatsApp</title><meta name="description" content="NÚR Abayas @nurdesign.bh — Tailored to your taste, Bahrain">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#faf6f0;color:#2b2118}
@@ -10,12 +10,12 @@ header{text-align:center;padding:44px 20px 26px;background:linear-gradient(180de
 .grid{max-width:1100px;margin:auto;padding:22px 14px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(60,40,20,.12)}
 .card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
-.body{padding:14px 16px 18px}.num{font-size:12px;color:#b08a4f;font-weight:700;direction:ltr;text-align:right}h3{margin:4px 0 6px;font-size:18px}
+.body{padding:14px 16px 18px}.num{font-size:12px;color:#b08a4f;font-weight:700;direction:ltr;text-align:left}h3{margin:4px 0 6px;font-size:18px}
 .price{margin:10px 0;font-weight:700;color:#8a6a3b}
 .btn{display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:13px;border-radius:12px;font-size:16px}
 footer{text-align:center;padding:10px 20px 90px;color:#8a7a66;font-size:14px;line-height:1.9}
 .float{position:fixed;bottom:16px;inset-inline:16px;max-width:480px;margin:auto;background:#128c4a;color:#fff;text-align:center;padding:15px;border-radius:14px;text-decoration:none;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:5}
-#dot{position:fixed;bottom:4px;left:6px;width:14px;height:14px;border-radius:50%;border:0;opacity:.35;cursor:pointer;z-index:20;background:#cbb894}
+#dot{position:fixed;bottom:78px;left:10px;border:0;opacity:.92;cursor:pointer;z-index:20;background:#3a2a1c;color:#f5e9d6;font:inherit;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #admin{display:none;position:fixed;inset:0;background:#faf6f0;z-index:30;overflow:auto;padding:18px 14px 60px}
 #admin.open{display:block}
 #admin h2{text-align:center}
@@ -31,60 +31,60 @@ footer{text-align:center;padding:10px 20px 90px;color:#8a7a66;font-size:14px;lin
 </style></head><body>
 <header><div class="logo">NÚR</div><h1>NÚR Abayas</h1><p>Tailored to your taste — Bahrain</p><p><a class="ig" href="https://www.instagram.com/nurdesign.bh" target="_blank" rel="noopener">@nurdesign.bh on Instagram</a></p></header>
 <div class="tools">
-<input id="search" type="search" placeholder="ابحثي بالاسم أو الكود...">
-<textarea id="measurements" rows="2" placeholder="قياساتك: اكتبي مقاسك وطولك هنا، وتروح مع طلبك بالواتساب"></textarea>
+<input id="search" type="search" placeholder="Search by name or code...">
+<textarea id="measurements" rows="2" placeholder="Your measurements: write your size and length here — they will be sent with your WhatsApp order"></textarea>
 </div>
 <main class="grid" id="grid"></main>
 <footer>NÚR — Bahrain<br><a class="ig" href="https://www.instagram.com/nurdesign.bh" target="_blank" rel="noopener">@nurdesign.bh</a></footer>
-<a class="float" id="floatBtn" target="_blank" rel="noopener">طلب عبر واتساب</a>
-<button id="dot" aria-label="." title=""></button>
+<a class="float" id="floatBtn" target="_blank" rel="noopener">Order on WhatsApp</a>
+<button id="dot" aria-label="Admin" title="Admin">&#8226; Admin</button>
 <section id="admin">
-<div class="bar"><button class="save" id="saveBtn">💾 حفظ التعديلات</button><button id="closeBtn">إغلاق</button><button class="danger" id="resetBtn">↩️ إعادة تعيين</button></div>
-<h2>الإدارة</h2>
-<p class="note">غيّري الاسم والكود والسعر والصورة ثم احفظي. التعديلات تنحفظ على هذا الجهاز وهذا المتصفح فقط (localStorage)، ولا تظهر لزبائن آخرين.</p>
+<div class="bar"><button class="save" id="saveBtn">&#128190; Save changes</button><button id="closeBtn">Close</button><button class="danger" id="resetBtn">&#8617; Reset</button></div>
+<h2>Admin</h2>
+<p class="note">Edit the name, code, price or photo, then save. Changes are saved on this device and browser only (localStorage) and will not show to other customers.</p>
 <div id="alist"></div>
 </section>
 <script>
-const WA='97339025866', KEY='nurProductsV2', PASS='1290';
+const WA='97339025866', KEY='nurProductsV3EN', PASS='1290';
 const BASE=[
-{code:'NA037',name:'عباية جاكارد — جديد',price:'27 دينار',img:'model/01.jpg'},
-{code:'NA038',name:'عباية كوبرا عنابية / سوداء',price:'28 دينار',img:'model/02.jpg'},
-{code:'NA036',name:'عباية بنفسجي غامق — كوبرا كوري',price:'28 دينار',img:'model/03.jpg'},
-{code:'NA035',name:'بليزر رمادي',price:'38 دينار',img:'model/04.jpg'},
-{code:'NA034',name:'عباية كوبرا كوري',price:'30 دينار',img:'model/05.jpg'},
-{code:'NA033',name:'عباية جاكارد كحلية',price:'33 دينار',img:'model/06.jpg'},
-{code:'NA032',name:'عباية ولاء اليومية',price:'25 دينار',img:'model/07.jpg'},
-{code:'NA031',name:'عباية الأكثر مبيعًا',price:'22 دينار',img:'model/08.jpg'},
-{code:'NA030',name:'عباية سوداء يومية',price:'20 دينار',img:'model/09.jpg'},
-{code:'NA029',name:'عباية زينب — جاكارد',price:'36 دينار',img:'model/10.jpg'},
-{code:'NV145',name:'عباية دانتيل — مجموعة العيد',price:'29 دينار',img:'model/11.jpg'},
-{code:'NV144',name:'بليزر أسود كلاسيك',price:'32 دينار',img:'model/12.jpg'},
-{code:'NV143',name:'عباية جاكارد وتفتا',price:'38 دينار',img:'model/13.jpg'},
-{code:'NV142',name:'بليزر ناعم',price:'36 دينار',img:'model/14.jpg'},
-{code:'NV141',name:'عباية جاكارد — مجموعة العيد',price:'34 دينار',img:'model/15.jpg'},
-{code:'NV140',name:'عباية سادة وجاكارد',price:'34 دينار',img:'model/16.jpg'}];
+{code:'NA037',name:'Jacquard Abaya — New',price:'27 BHD',img:'model/01.jpg'},
+{code:'NA038',name:'Maroon / Black Cobra Abaya',price:'28 BHD',img:'model/02.jpg'},
+{code:'NA036',name:'Dark Purple Abaya — Korean Cobra',price:'28 BHD',img:'model/03.jpg'},
+{code:'NA035',name:'Grey Blazer',price:'38 BHD',img:'model/04.jpg'},
+{code:'NA034',name:'Korean Cobra Abaya',price:'30 BHD',img:'model/05.jpg'},
+{code:'NA033',name:'Navy Jacquard Abaya',price:'33 BHD',img:'model/06.jpg'},
+{code:'NA032',name:'Walaa Everyday Abaya',price:'25 BHD',img:'model/07.jpg'},
+{code:'NA031',name:'Best-Selling Abaya',price:'22 BHD',img:'model/08.jpg'},
+{code:'NA030',name:'Black Everyday Abaya',price:'20 BHD',img:'model/09.jpg'},
+{code:'NA029',name:'Zainab Abaya — Jacquard',price:'36 BHD',img:'model/10.jpg'},
+{code:'NV145',name:'Lace Abaya — Eid Collection',price:'29 BHD',img:'model/11.jpg'},
+{code:'NV144',name:'Classic Black Blazer',price:'32 BHD',img:'model/12.jpg'},
+{code:'NV143',name:'Jacquard & Taffeta Abaya',price:'38 BHD',img:'model/13.jpg'},
+{code:'NV142',name:'Soft Blazer',price:'36 BHD',img:'model/14.jpg'},
+{code:'NV141',name:'Jacquard Abaya — Eid Collection',price:'34 BHD',img:'model/15.jpg'},
+{code:'NV140',name:'Plain & Jacquard Abaya',price:'34 BHD',img:'model/16.jpg'}];
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(s)&&s.length)return s}catch(e){}return BASE.map(x=>({...x}))}
 let products=load();
 const grid=document.getElementById('grid'),search=document.getElementById('search'),meas=document.getElementById('measurements');
-function waLink(p){const m=meas.value.trim();return 'https://wa.me/'+WA+'?text='+encodeURIComponent('مرحبا NÚR، أبي أطلب '+p.name+' ('+p.code+') بسعر '+p.price+'.'+(m?'\nقياساتي: '+m:''))}
+function waLink(p){const m=meas.value.trim();return 'https://wa.me/'+WA+'?text='+encodeURIComponent('Hello NÚR, I would like to order '+p.name+' ('+p.code+') for '+p.price+'.'+(m?'\nMy measurements: '+m:''))}
 function render(){
  const q=search.value.trim();
  grid.innerHTML='';
  products.filter(p=>!q||p.name.includes(q)||p.code.toLowerCase().includes(q.toLowerCase())).forEach(p=>{
   const a=document.createElement('article');a.className='card';
-  a.innerHTML='<img alt=""><div class="body"><div class="num"></div><h3></h3><div class="price"></div><a class="btn" target="_blank" rel="noopener">اطلبي عبر واتساب</a></div>';
+  a.innerHTML='<img alt=""><div class="body"><div class="num"></div><h3></h3><div class="price"></div><a class="btn" target="_blank" rel="noopener">Order on WhatsApp</a></div>';
   a.querySelector('img').src=p.img;a.querySelector('img').alt=p.name;
   a.querySelector('.num').textContent=p.code;a.querySelector('h3').textContent=p.name;a.querySelector('.price').textContent=p.price;
   a.querySelector('.btn').href=waLink(p);grid.appendChild(a);
  });
- document.getElementById('floatBtn').href='https://wa.me/'+WA+'?text='+encodeURIComponent('مرحبا NÚR، أبي أستفسر عن العبايات.'+(meas.value.trim()?'\nقياساتي: '+meas.value.trim():''));
+ document.getElementById('floatBtn').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello NÚR, I would like to ask about your abayas.'+(meas.value.trim()?'\nMy measurements: '+meas.value.trim():''));
 }
 search.addEventListener('input',render);meas.addEventListener('input',render);render();
 /* hidden admin */
 const admin=document.getElementById('admin'),alist=document.getElementById('alist');
 document.getElementById('dot').onclick=()=>{
- const pw=prompt('كلمة السر');if(pw===null)return;
- if(pw!==PASS){alert('كلمة السر غلط');return}
+ const pw=prompt('Admin password');if(pw===null)return;
+ if(pw!==PASS){alert('Wrong password');return}
  buildAdmin();admin.classList.add('open');
 };
 document.getElementById('closeBtn').onclick=()=>admin.classList.remove('open');
@@ -92,7 +92,7 @@ function buildAdmin(){
  alist.innerHTML='';
  products.forEach((p,i)=>{
   const d=document.createElement('div');d.className='acard';
-  d.innerHTML='<img><label>الاسم</label><input type="text" data-f="name"><label>الكود</label><input type="text" data-f="code"><label>السعر</label><input type="text" data-f="price"><label>الصورة</label><input type="file" accept="image/*">';
+  d.innerHTML='<img><label>Name</label><input type="text" data-f="name"><label>Code</label><input type="text" data-f="code"><label>Price</label><input type="text" data-f="price"><label>Photo</label><input type="file" accept="image/*">';
   d.querySelector('img').src=p.img;
   d.querySelector('[data-f=name]').value=p.name;d.querySelector('[data-f=code]').value=p.code;d.querySelector('[data-f=price]').value=p.price;
   d.querySelectorAll('input[type=text]').forEach(inp=>inp.oninput=()=>{products[i][inp.dataset.f]=inp.value});
@@ -105,6 +105,6 @@ function buildAdmin(){
   alist.appendChild(d);
  });
 }
-document.getElementById('saveBtn').onclick=()=>{try{localStorage.setItem(KEY,JSON.stringify(products));render();alert('انحفظت التعديلات على هذا الجهاز')}catch(e){alert('ما انحفظت: الصور كبيرة على مساحة المتصفح')}};
-document.getElementById('resetBtn').onclick=()=>{if(!confirm('إعادة تعيين كل التعديلات؟'))return;localStorage.removeItem(KEY);products=load();buildAdmin();render()};
+document.getElementById('saveBtn').onclick=()=>{try{localStorage.setItem(KEY,JSON.stringify(products));render();alert('Changes saved on this device')}catch(e){alert('Could not save: the photos are too large for browser storage')}};
+document.getElementById('resetBtn').onclick=()=>{if(!confirm('Reset all changes?'))return;localStorage.removeItem(KEY);products=load();buildAdmin();render()};
 </script></body></html>
